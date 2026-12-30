@@ -590,87 +590,147 @@
     padding-top: 8px;
   }
 
-  /* ===== Round 2: Unscramble ===== */
-  .scramble-body {
+  /* ===== Round 2: Picture Match ===== */
+  .match-layout {
     flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(14px, 2vw, 28px);
+    min-height: 0;
+  }
+
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+  }
+
+  .match-col-label {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--bg-mid);
+  }
+
+  .match-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    gap: clamp(8px, 1vw, 12px);
+    min-height: 0;
+  }
+
+  .match-card {
+    position: relative;
+    background: var(--cream-soft);
+    border: 3px solid rgba(197, 136, 21, 0.55);
+    border-radius: 18px;
+    cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 18px;
+    padding: 8px 10px;
+    text-align: center;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.2s ease;
+    box-shadow: 0 5px 12px rgba(94, 9, 17, 0.12);
     min-height: 0;
   }
 
-  .tile-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: clamp(8px, 1.2vw, 16px);
+  .match-card:hover:not(.matched) {
+    transform: translateY(-3px);
+    border-color: var(--bg-mid);
+    box-shadow: 0 8px 18px rgba(94, 9, 17, 0.18);
   }
 
-  .letter-tile {
-    width: clamp(54px, 7vw, 96px);
-    height: clamp(64px, 8.4vw, 112px);
-    border-radius: 18px;
-    background: linear-gradient(180deg, #fff5d6, #f4c85d);
-    border: 3px solid var(--gold-dark);
-    color: var(--bg-deep);
-    display: grid;
-    place-items: center;
-    font-size: clamp(30px, 4.4vw, 58px);
-    font-weight: 900;
-    box-shadow: 0 8px 0 #9f6d10, 0 12px 22px rgba(94, 9, 17, 0.22);
-    transition: all 0.3s cubic-bezier(.2,1.3,.4,1);
+  .match-card.selected {
+    background: linear-gradient(180deg, #fff2be, #ffd978);
+    border-color: #b86f00;
+    transform: scale(1.04);
+    box-shadow: 0 0 0 3px rgba(244, 185, 66, 0.6), 0 10px 20px rgba(94, 9, 17, 0.22);
   }
 
-  .letter-tile.solved {
-    background: linear-gradient(180deg, #2cb682, #157752);
+  .match-card.matched {
+    background: linear-gradient(180deg, #27ad7a, #157752);
     border-color: #0e5238;
     color: #fff;
-    box-shadow: 0 8px 0 #0e5238, 0 12px 24px rgba(22, 124, 86, 0.3);
-    transform: translateY(-6px);
+    cursor: default;
+    box-shadow: 0 5px 12px rgba(22, 124, 86, 0.28);
   }
 
-  .hint-pill {
-    background: var(--cream-soft);
-    border: 2px solid var(--gold-dark);
-    border-radius: 14px;
-    padding: 10px 22px;
-    font-size: clamp(18px, 1.8vw, 26px);
-    font-weight: 800;
-    color: var(--ink);
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  .match-card.wrong {
+    background: #ffd4d4;
+    border-color: #c81b1b;
+    animation: matchShake 0.42s ease;
   }
 
-  .word-dots {
-    display: flex;
-    gap: 7px;
-    flex-wrap: wrap;
-    justify-content: center;
+  @keyframes matchShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    45% { transform: translateX(8px); }
+    70% { transform: translateX(-5px); }
+    85% { transform: translateX(5px); }
   }
 
-  .dot-chip {
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(143, 17, 28, 0.1);
-    color: var(--ink-muted);
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    border: 1.5px solid transparent;
-  }
-
-  .dot-chip.current {
+  .match-tag {
+    position: absolute;
+    top: 7px;
+    left: 9px;
     background: var(--bg-mid);
     color: var(--gold-bright);
+    min-width: 26px;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 900;
   }
 
-  .dot-chip.done {
-    background: rgba(22, 124, 86, 0.16);
-    color: var(--jade);
-    border-color: rgba(22, 124, 86, 0.35);
+  .match-card.matched .match-tag {
+    background: rgba(255, 255, 255, 0.26);
+    color: #fff;
+  }
+
+  .match-emoji {
+    font-size: clamp(36px, 4.8vw, 68px);
+    line-height: 1.05;
+  }
+
+  .match-word {
+    font-size: clamp(19px, 2.1vw, 30px);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+
+  .match-card.matched .match-word { color: #fff; }
+
+  .match-pair-badge {
+    position: absolute;
+    bottom: 6px;
+    right: 8px;
+    font-size: 12px;
+    font-weight: 900;
+    background: rgba(255, 255, 255, 0.26);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .match-done-banner {
+    background: linear-gradient(135deg, var(--jade-bright), var(--jade));
+    color: #fff;
+    border-radius: 14px;
+    padding: 8px 20px;
+    font-size: clamp(15px, 1.3vw, 19px);
+    font-weight: 900;
+    animation: popIn 0.28s cubic-bezier(.2,1.4,.4,1);
   }
 
   /* ===== Round 3: Wish Relay ===== */
@@ -1138,7 +1198,7 @@
     <nav class="nav-tabs" id="nav-tabs">
       <button class="tab-btn active" data-tab="start">🏠 Start</button>
       <button class="tab-btn" data-tab="r1">1️⃣ Listen & Bet</button>
-      <button class="tab-btn" data-tab="r2">2️⃣ Unscramble</button>
+      <button class="tab-btn" data-tab="r2">2️⃣ Picture Match</button>
       <button class="tab-btn" data-tab="r3">3️⃣ Wish Relay</button>
       <button class="tab-btn" data-tab="r4">4️⃣ Act & Guess</button>
       <button class="tab-btn" data-tab="finale">🧧 Envelopes</button>
@@ -1210,30 +1270,39 @@
       </div>
     </section>
 
-    <!-- ROUND 2: UNSCRAMBLE -->
+    <!-- ROUND 2: PICTURE MATCH -->
     <section class="panel" id="panel-r2">
       <div class="panel-head">
         <div class="panel-title">
-          <h2>2️⃣ Unscramble Race</h2>
-          <span class="badge-pill" id="r2-progress">Word 1 / 8</span>
+          <h2>2️⃣ Picture Match</h2>
+          <span class="badge-pill" id="r2-progress">0 / 6 Matched</span>
         </div>
         <div class="head-controls">
+          <button class="btn btn-primary btn-sm" id="r2-set-1">Set 1</button>
+          <button class="btn btn-ghost btn-sm" id="r2-set-2">Set 2</button>
           <div class="timer-widget" id="r2-timer-box">
-            <span id="r2-timer-val">0:20</span>
-            <button onclick="toggleTimer('r2', 20)">▶</button>
-            <button onclick="resetTimer('r2', 20)">↺</button>
+            <span id="r2-timer-val">0:30</span>
+            <button onclick="toggleTimer('r2', 30)">▶</button>
+            <button onclick="resetTimer('r2', 30)">↺</button>
           </div>
-          <button class="btn btn-gold btn-sm" id="r2-hint-btn">💡 Hint</button>
-          <button class="btn btn-jade btn-sm" id="r2-reveal-btn">✅ Reveal Word</button>
+          <button class="btn btn-gold btn-sm" id="r2-shuffle-btn">🔀 Shuffle</button>
         </div>
       </div>
 
-      <div class="scramble-body" id="r2-body"></div>
+      <div class="match-layout">
+        <div class="match-col">
+          <div class="match-col-label">🖼️ Pictures (1 – 6)</div>
+          <div class="match-grid" id="r2-pics"></div>
+        </div>
+        <div class="match-col">
+          <div class="match-col-label">🔤 English Words (A – F)</div>
+          <div class="match-grid" id="r2-words"></div>
+        </div>
+      </div>
 
       <div class="round-footer-nav">
-        <button class="btn btn-ghost" id="r2-prev">← Previous</button>
-        <div class="word-dots" id="r2-dots"></div>
-        <button class="btn btn-primary" id="r2-next">Next Word →</button>
+        <span style="font-weight:800; color:var(--ink-muted); font-size:15px;">Tap a Picture (1–6) and its Word (A–F)! Each correct pair = <strong>+$200</strong></span>
+        <div id="r2-done-slot"></div>
       </div>
     </section>
 
@@ -1394,15 +1463,23 @@ const R1_QUESTIONS = [
   },
 ];
 
-const R2_WORDS = [
-  { scrambled: "EDR", answer: "RED", hint: "Color of lucky envelopes! 🧧" },
-  { scrambled: "NUF", answer: "FUN", hint: "New Year is so much ___! 🎉" },
-  { scrambled: "HSIF", answer: "FISH", hint: "We eat it for dinner. 🐟 (年年有餘)" },
-  { scrambled: "TAGO", answer: "GOAT", hint: "2027 Zodiac animal! 🐐" },
-  { scrambled: "AERY", answer: "YEAR", hint: "Happy New ___! 🎆" },
-  { scrambled: "DOLG", answer: "GOLD", hint: "Color of lucky coins! 💰" },
-  { scrambled: "KULC", answer: "LUCK", hint: "Good ___! 🍀" },
-  { scrambled: "PYHAP", answer: "HAPPY", hint: "___ New Year! 😊" },
+const R2_SETS = [
+  [
+    { id: "fireworks", emoji: "🎆", word: "fireworks" },
+    { id: "envelope", emoji: "🧧", word: "red envelope" },
+    { id: "goat", emoji: "🐐", word: "goat" },
+    { id: "fish", emoji: "🐟", word: "fish" },
+    { id: "orange", emoji: "🍊", word: "orange" },
+    { id: "lantern", emoji: "🏮", word: "lantern" },
+  ],
+  [
+    { id: "dumpling", emoji: "🥟", word: "dumpling" },
+    { id: "money", emoji: "💰", word: "lucky money" },
+    { id: "lion", emoji: "🦁", word: "lion dance" },
+    { id: "hotpot", emoji: "🍲", word: "hot pot" },
+    { id: "family", emoji: "👨‍👩‍👧‍👦", word: "family" },
+    { id: "party", emoji: "🎊", word: "party" },
+  ],
 ];
 
 const R3_MODES = {
@@ -1488,7 +1565,7 @@ function saveState() {
 
 let activeTab = "start";
 let r1Idx = 0, r1ShowText = false, r1Revealed = false;
-let r2Idx = 0, r2HintShown = false, r2Revealed = false, r2SolvedSet = new Set();
+let r2SetIdx = 0, r2PicsOrder = [], r2WordsOrder = [], r2Matched = new Map(), r2SelPic = null, r2SelWord = null, r2Locked = false;
 let r3Mode = "wish", r3UsedSet = new Set();
 let r4Cards = [...R4_INITIAL_CARDS], r4Idx = 0, r4Hidden = false;
 let envOpened = new Set();
@@ -1602,7 +1679,7 @@ function animateConfetti() {
    ========================= */
 const timers = {
   r1: { sec: 15, max: 15, id: null },
-  r2: { sec: 20, max: 20, id: null },
+  r2: { sec: 30, max: 30, id: null },
   r3: { sec: 60, max: 60, id: null },
   r4: { sec: 60, max: 60, id: null },
 };
@@ -1874,68 +1951,139 @@ document.getElementById("r1-next").addEventListener("click", () => {
 });
 
 /* =========================
-   ROUND 2: UNSCRAMBLE
+   ROUND 2: PICTURE MATCH
    ========================= */
-function renderR2() {
-  const item = R2_WORDS[r2Idx];
-  document.getElementById("r2-progress").textContent = `Word ${r2Idx + 1} / ${R2_WORDS.length}`;
-  document.getElementById("r2-prev").disabled = r2Idx === 0;
-  document.getElementById("r2-next").disabled = r2Idx === R2_WORDS.length - 1;
+function shuffleArr(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
 
-  const letters = (r2Revealed ? item.answer : item.scrambled).split("");
-  const tilesHtml = letters
-    .map((ch) => `<div class="letter-tile ${r2Revealed ? "solved" : ""}">${ch}</div>`)
+function initR2Set(setIdx) {
+  r2SetIdx = setIdx;
+  const items = R2_SETS[r2SetIdx];
+  r2PicsOrder = shuffleArr(items);
+  r2WordsOrder = shuffleArr(items);
+  // Ensure words aren't in the exact same order as pictures
+  if (r2WordsOrder.every((w, i) => w.id === r2PicsOrder[i].id)) {
+    [r2WordsOrder[0], r2WordsOrder[1]] = [r2WordsOrder[1], r2WordsOrder[0]];
+  }
+  r2Matched = new Map();
+  r2SelPic = null;
+  r2SelWord = null;
+  r2Locked = false;
+  resetTimer("r2", 30);
+  renderR2();
+}
+
+function renderR2() {
+  const letters = ["A", "B", "C", "D", "E", "F"];
+  const total = R2_SETS[r2SetIdx].length;
+  document.getElementById("r2-progress").textContent = `${r2Matched.size} / ${total} Matched`;
+  document.getElementById("r2-set-1").className = `btn btn-sm ${r2SetIdx === 0 ? "btn-primary" : "btn-ghost"}`;
+  document.getElementById("r2-set-2").className = `btn btn-sm ${r2SetIdx === 1 ? "btn-primary" : "btn-ghost"}`;
+
+  const picsEl = document.getElementById("r2-pics");
+  picsEl.innerHTML = r2PicsOrder
+    .map((item, i) => {
+      const matched = r2Matched.has(item.id);
+      const selected = r2SelPic === item.id;
+      const wordLetter = matched ? r2Matched.get(item.id) : "";
+      return `
+        <div class="match-card ${matched ? "matched" : ""} ${selected ? "selected" : ""}" data-type="pic" data-id="${item.id}">
+          <span class="match-tag">${i + 1}</span>
+          <div class="match-emoji">${item.emoji}</div>
+          ${matched ? `<span class="match-pair-badge">✓ ${i + 1} = ${wordLetter}</span>` : ""}
+        </div>
+      `;
+    })
     .join("");
 
-  let extraHtml = "";
-  if (r2HintShown && !r2Revealed) {
-    extraHtml = `<div class="hint-pill">💡 ${item.hint} &nbsp;|&nbsp; Starts with: <strong>${item.answer[0]}</strong></div>`;
-  } else if (r2Revealed) {
-    extraHtml = `<div class="answer-reveal-box">🎉 ${item.answer}! (+$200 / Fastest +$100)</div>`;
-  } else {
-    extraHtml = `<div style="font-size:18px; font-weight:800; color:var(--ink-muted);">Unscramble the letters on your whiteboard!</div>`;
-  }
+  const wordsEl = document.getElementById("r2-words");
+  wordsEl.innerHTML = r2WordsOrder
+    .map((item, i) => {
+      const matched = r2Matched.has(item.id);
+      const selected = r2SelWord === item.id;
+      const picIdx = matched ? r2PicsOrder.findIndex((p) => p.id === item.id) + 1 : "";
+      return `
+        <div class="match-card ${matched ? "matched" : ""} ${selected ? "selected" : ""}" data-type="word" data-id="${item.id}">
+          <span class="match-tag">${letters[i]}</span>
+          <div class="match-word">${item.word}</div>
+          ${matched ? `<span class="match-pair-badge">✓ ${picIdx} = ${letters[i]}</span>` : ""}
+        </div>
+      `;
+    })
+    .join("");
 
-  document.getElementById("r2-body").innerHTML = `<div class="tile-row">${tilesHtml}</div>${extraHtml}`;
+  document.getElementById("r2-done-slot").innerHTML =
+    r2Matched.size === total
+      ? `<div class="match-done-banner">🎉 All ${total} Matched! Awesome job!</div>`
+      : "";
 
-  const dots = document.getElementById("r2-dots");
-  dots.innerHTML = R2_WORDS.map(
-    (_, i) => `<span class="dot-chip ${i === r2Idx ? "current" : ""} ${r2SolvedSet.has(i) ? "done" : ""}" data-i="${i}">${i + 1}</span>`
-  ).join("");
-  dots.querySelectorAll(".dot-chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      r2Idx = Number(chip.dataset.i);
-      r2HintShown = false;
-      r2Revealed = r2SolvedSet.has(r2Idx);
-      resetTimer("r2", 20);
-      renderR2();
-    });
+  document.querySelectorAll("#r2-pics .match-card, #r2-words .match-card").forEach((card) => {
+    card.addEventListener("click", () => handleR2Pick(card));
   });
 }
 
-document.getElementById("r2-hint-btn").addEventListener("click", () => {
-  r2HintShown = true;
-  sfx.click();
-  renderR2();
-});
+function handleR2Pick(card) {
+  if (r2Locked) return;
+  const type = card.dataset.type;
+  const id = card.dataset.id;
+  if (r2Matched.has(id)) return;
 
-document.getElementById("r2-reveal-btn").addEventListener("click", () => {
-  r2Revealed = !r2Revealed;
-  if (r2Revealed) {
-    r2SolvedSet.add(r2Idx);
-    stopTimer("r2");
-    sfx.win();
-    launchConfetti(45);
+  sfx.click();
+  if (type === "pic") {
+    r2SelPic = r2SelPic === id ? null : id;
+  } else {
+    r2SelWord = r2SelWord === id ? null : id;
+  }
+
+  if (r2SelPic && r2SelWord) {
+    if (r2SelPic === r2SelWord) {
+      const letters = ["A", "B", "C", "D", "E", "F"];
+      const wIdx = r2WordsOrder.findIndex((w) => w.id === r2SelWord);
+      r2Matched.set(r2SelPic, letters[wIdx]);
+      r2SelPic = null;
+      r2SelWord = null;
+      if (r2Matched.size === R2_SETS[r2SetIdx].length) {
+        stopTimer("r2");
+        sfx.win();
+        launchConfetti(90);
+      } else {
+        sfx.plus();
+        launchConfetti(22);
+      }
+      renderR2();
+    } else {
+      r2Locked = true;
+      const picId = r2SelPic;
+      const wordId = r2SelWord;
+      renderR2();
+      const picCard = document.querySelector(`#r2-pics .match-card[data-id="${picId}"]`);
+      const wordCard = document.querySelector(`#r2-words .match-card[data-id="${wordId}"]`);
+      picCard?.classList.remove("selected");
+      wordCard?.classList.remove("selected");
+      picCard?.classList.add("wrong");
+      wordCard?.classList.add("wrong");
+      sfx.minus();
+      setTimeout(() => {
+        r2SelPic = null;
+        r2SelWord = null;
+        r2Locked = false;
+        renderR2();
+      }, 550);
+    }
+    return;
   }
   renderR2();
-});
+}
 
-document.getElementById("r2-prev").addEventListener("click", () => {
-  if (r2Idx > 0) { r2Idx--; r2HintShown = false; r2Revealed = r2SolvedSet.has(r2Idx); resetTimer("r2", 20); renderR2(); }
-});
-document.getElementById("r2-next").addEventListener("click", () => {
-  if (r2Idx < R2_WORDS.length - 1) { r2Idx++; r2HintShown = false; r2Revealed = r2SolvedSet.has(r2Idx); resetTimer("r2", 20); renderR2(); }
-});
+document.getElementById("r2-set-1").addEventListener("click", () => { sfx.click(); initR2Set(0); });
+document.getElementById("r2-set-2").addEventListener("click", () => { sfx.click(); initR2Set(1); });
+document.getElementById("r2-shuffle-btn").addEventListener("click", () => { sfx.click(); initR2Set(r2SetIdx); });
 
 /* =========================
    ROUND 3: WISH RELAY
@@ -2116,11 +2264,11 @@ document.addEventListener("keydown", (e) => {
     }
   } else if (e.key === "ArrowRight") {
     if (activeTab === "r1") document.getElementById("r1-next").click();
-    if (activeTab === "r2") document.getElementById("r2-next").click();
+    if (activeTab === "r2") initR2Set(r2SetIdx === 0 ? 1 : 0);
     if (activeTab === "r4") document.getElementById("r4-next").click();
   } else if (e.key === "ArrowLeft") {
     if (activeTab === "r1") document.getElementById("r1-prev").click();
-    if (activeTab === "r2") document.getElementById("r2-prev").click();
+    if (activeTab === "r2") initR2Set(r2SetIdx === 0 ? 1 : 0);
     if (activeTab === "r4") document.getElementById("r4-prev").click();
   }
 });
@@ -2130,7 +2278,7 @@ document.addEventListener("keydown", (e) => {
    ========================= */
 renderVocab();
 renderR1();
-renderR2();
+initR2Set(0);
 renderR3();
 renderR4();
 renderEnvelopes();
